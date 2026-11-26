@@ -14,8 +14,14 @@ body {
     color: #E8ECF5;
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
     overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
 }
 
+.stars,
+.glow {
+    z-index: -1;
+}
 /* 星空背景 */
 .stars {
     position: fixed;
@@ -108,6 +114,7 @@ nav a:hover {
     display: flex;
     align-items: center;
     padding: 0 12%;
+    overflow: hidden;
 }
 
 .hero-content {
@@ -287,6 +294,8 @@ footer {
         padding: 20px 6%;
         flex-wrap: wrap;
         gap: 20px;
+        position: relative;
+        z-index: 2;
     }
 
     nav {
@@ -348,5 +357,95 @@ footer {
         padding: 30px 8%;
         font-size: 8px;
         gap: 15px;
+    }
+}
+
+/* ===== Heartstring: Animated Starfield ===== */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.65;
+
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, #ffffff 95%, transparent),
+        radial-gradient(1px 1px at 30% 70%, #a9c4ff 95%, transparent),
+        radial-gradient(2px 2px at 50% 40%, #ffffff 95%, transparent),
+        radial-gradient(1px 1px at 80% 30%, #ffffff 95%, transparent),
+        radial-gradient(2px 2px at 90% 80%, #a9c4ff 95%, transparent);
+
+    background-size: 350px 350px;
+    animation: starDrift 80s linear infinite;
+}
+
+@keyframes starDrift {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 350px 350px;
+    }
+}
+
+/* 微弱星光呼吸 */
+@keyframes starBreath {
+    0%, 100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.stars {
+    animation:
+        starDrift 80s linear infinite,
+        starBreath 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stars {
+        animation: none;
+    }
+}
+
+/* ===== Subtle Cursor Light ===== */
+
+
+/* ===== Optimized Cursor Glow ===== */
+
+.cursor-glow {
+    position: fixed;
+    width: 260px;
+    height: 260px;
+    left: 0;
+    top: 0;
+    transform: translate3d(-500px, -500px, 0);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+
+    background: radial-gradient(
+        circle,
+        rgba(105, 145, 220, 0.10) 0%,
+        rgba(80, 120, 200, 0.04) 40%,
+        transparent 72%
+    );
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-glow {
+        display: none;
     }
 }

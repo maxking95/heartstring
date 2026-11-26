@@ -14,4 +14,34 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+   
+    // 优化后的鼠标追随光晕
+    const cursorGlow = document.querySelector(".cursor-glow");
+
+    if (
+        cursorGlow &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+        let mouseX = -500;
+        let mouseY = -500;
+        let ticking = false;
+
+        document.addEventListener("pointermove", function (event) {
+            mouseX = event.clientX - 130;
+            mouseY = event.clientY - 130;
+
+            if (!ticking) {
+                ticking = true;
+
+                requestAnimationFrame(function () {
+                    cursorGlow.style.transform =
+                        `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+                    ticking = false;
+                });
+            }
+        });
+    }
+
+
 });
