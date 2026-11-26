@@ -45,3 +45,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 });
+// ===== Scroll Reveal =====
+
+const sections = document.querySelectorAll(".content-section");
+
+const observer = new IntersectionObserver(
+    function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+sections.forEach(function (section) {
+    observer.observe(section);
+});

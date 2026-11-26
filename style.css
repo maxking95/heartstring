@@ -449,3 +449,65 @@ footer {
         display: none;
     }
 }
+/* ===== Heartstring: Fade-in Animation ===== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero .eyebrow {
+    animation: fadeUp 1s ease both;
+}
+
+.hero h1 {
+    animation: fadeUp 1.2s ease both;
+    animation-delay: 0.2s;
+}
+
+.hero-description {
+    animation: fadeUp 1.2s ease both;
+    animation-delay: 0.4s;
+}
+
+.explore-link {
+    animation: fadeUp 1.2s ease both;
+    animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .eyebrow,
+    .hero h1,
+    .hero-description,
+    .explore-link {
+        animation: none;
+    }
+}
+/* ===== Scroll Reveal ===== */
+
+.content-section {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.content-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
